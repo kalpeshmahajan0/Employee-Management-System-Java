@@ -9,57 +9,47 @@ public class Main {
 
     public static void main(String[] args) {
 
+        Scanner sc = new Scanner(System.in);
         EmployeeService service = new EmployeeService();
-        Scanner scanner = new Scanner(System.in);
 
-        int choice;
+        while (true) {
 
-        do {
-
-            System.out.println("\n=================================");
-            System.out.println("   EMPLOYEE MANAGEMENT SYSTEM");
-            System.out.println("=================================");
+            System.out.println("\n========== Employee Management System ==========");
             System.out.println("1. Add Employee");
             System.out.println("2. View All Employees");
-            System.out.println("3. Search Employee");
+            System.out.println("3. Search Employee by ID");
             System.out.println("4. Update Employee Salary");
             System.out.println("5. Delete Employee");
             System.out.println("6. Exit");
-
             System.out.print("Enter your choice: ");
-            choice = scanner.nextInt();
+
+            int choice = sc.nextInt();
 
             switch (choice) {
 
             case 1:
 
                 System.out.print("Enter Employee ID: ");
-                int employeeId = scanner.nextInt();
-                scanner.nextLine(); // Consume newline
+                int id = sc.nextInt();
+                sc.nextLine();
 
                 System.out.print("Enter Employee Name: ");
-                String employeeName = scanner.nextLine();
+                String name = sc.nextLine();
 
                 System.out.print("Enter Department: ");
-                String department = scanner.nextLine();
+                String department = sc.nextLine();
 
                 System.out.print("Enter Salary: ");
-                double salary = scanner.nextDouble();
-                scanner.nextLine();
+                double salary = sc.nextDouble();
+                sc.nextLine();
 
                 System.out.print("Enter Email: ");
-                String email = scanner.nextLine();
+                String email = sc.nextLine();
 
                 System.out.print("Enter Phone Number: ");
-                String phoneNumber = scanner.nextLine();
+                String phone = sc.nextLine();
 
-                Employee employee = new Employee(
-                        employeeId,
-                        employeeName,
-                        department,
-                        salary,
-                        email,
-                        phoneNumber);
+                Employee employee = new Employee(id, name, department, salary, email, phone);
 
                 service.addEmployee(employee);
                 break;
@@ -71,8 +61,8 @@ public class Main {
 
             case 3:
 
-                System.out.print("Enter Employee ID to Search: ");
-                int searchId = scanner.nextInt();
+                System.out.print("Enter Employee ID: ");
+                int searchId = sc.nextInt();
 
                 service.searchEmployeeById(searchId);
                 break;
@@ -80,34 +70,33 @@ public class Main {
             case 4:
 
                 System.out.print("Enter Employee ID: ");
-                int updateId = scanner.nextInt();
+                int updateId = sc.nextInt();
 
                 System.out.print("Enter New Salary: ");
-                double newSalary = scanner.nextDouble();
+                double newSalary = sc.nextDouble();
 
                 service.updateEmployeeSalary(updateId, newSalary);
                 break;
 
             case 5:
 
-                System.out.print("Enter Employee ID to Delete: ");
-                int deleteId = scanner.nextInt();
+                System.out.print("Enter Employee ID: ");
+                int deleteId = sc.nextInt();
 
                 service.deleteEmployee(deleteId);
                 break;
 
             case 6:
 
-                System.out.println("Thank You! Application Closed.");
+                System.out.println("Thank you for using Employee Management System.");
+                sc.close();
+                System.exit(0);
                 break;
 
             default:
 
-                System.out.println("Invalid Choice! Please Try Again.");
+                System.out.println("Invalid Choice! Please try again.");
             }
-
-        } while (choice != 6);
-
-        scanner.close();
+        }
     }
 }
